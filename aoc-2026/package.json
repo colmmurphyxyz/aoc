@@ -1,0 +1,27 @@
+{
+    "name": "aoc-2026",
+    "private": true,
+    "author": {
+        "name": "Colm Murphy",
+        "email": "colmmurphy016@gmail.com",
+        "url": "https://colmmurphy.xyz"
+    },
+    "type": "module",
+    "module": "src/index.ts",
+    "scripts": {
+        "fmt": "oxfmt",
+        "fmt:check": "oxfmt --check",
+        "lint": "oxlint",
+        "typecheck": "bun check"
+    },
+    "dependencies": {
+        "lodash": "4.18.1"
+    },
+    "devDependencies": {
+        "@types/bun": "latest",
+        "oxfmt": "0.80.0",
+        "oxlint": "1.95.0",
+        "oxlint-tsgolint": "7.0.2009",
+        "typescript": "^7"
+    }
+}
