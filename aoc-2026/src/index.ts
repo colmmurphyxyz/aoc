@@ -15,21 +15,25 @@ const getDay = () => {
     return undefined;
 };
 
-const runSingleDay = (dayNumber: number) => {
+const formatRuntime = (runtime: number): string => {
+    return `${runtime.toPrecision(8)} ms`.padEnd(15, " ");
+};
+
+const runSingleDay = async (dayNumber: number) => {
     const day = days[dayNumber - 1];
-    const [res1, runtime1] = measureTimeMillis(day.part1);
-    const [res2, runtime2] = measureTimeMillis(day.part2);
+    const [res1, runtime1] = await measureTimeMillis(day.part1);
+    const [res2, runtime2] = await measureTimeMillis(day.part2);
     console.log(
-        `Day ${dayNumber.toString().padStart(2, "0")} Part 1: ${runtime1.toPrecision(4)} ms\t\t${res1}`,
+        `Day ${dayNumber.toString().padStart(2, "0")} Part 1: ${formatRuntime(runtime1)}${res1}`,
     );
     console.log(
-        `Day ${dayNumber.toString().padStart(2, "0")} Part 2: ${runtime2.toPrecision(4)} ms\t\t${res2}`,
+        `Day ${dayNumber.toString().padStart(2, "0")} Part 2: ${formatRuntime(runtime2)}${res2}`,
     );
 };
 
-const runAllDays = () => {
+const runAllDays = async () => {
     for (let i = 1; i <= days.length; i++) {
-        runSingleDay(i);
+        await runSingleDay(i);
         console.log("");
     }
 };
