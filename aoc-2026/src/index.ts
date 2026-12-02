@@ -1,7 +1,7 @@
 import { day01 } from "./days/day01";
 import { measureTimeMillis } from "./utils/time";
 
-const days = [day01];
+const days: Solver[] = [day01];
 
 const getDay = () => {
     const args = process.argv;
@@ -21,13 +21,11 @@ const formatRuntime = (runtime: number): string => {
 
 const runSingleDay = async (dayNumber: number) => {
     const day = days[dayNumber - 1];
-    const [res1, runtime1] = await measureTimeMillis(day.part1);
-    const [res2, runtime2] = await measureTimeMillis(day.part2);
+    const [{ part1, part2 }, runtime] = await measureTimeMillis(day);
+    const res1 = part1.toString().padStart(15, " ");
+    const res2 = part2.toString().padStart(15, " ");
     console.log(
-        `Day ${dayNumber.toString().padStart(2, "0")} Part 1: ${formatRuntime(runtime1)}${res1}`,
-    );
-    console.log(
-        `Day ${dayNumber.toString().padStart(2, "0")} Part 2: ${formatRuntime(runtime2)}${res2}`,
+        `Day ${dayNumber.toString().padStart(2, "0")}: ${formatRuntime(runtime)} ${res1} ${res2}`,
     );
 };
 
@@ -38,13 +36,13 @@ const runAllDays = async () => {
     }
 };
 
-const main = () => {
+const main = async () => {
     const dayNumber = getDay();
     if (dayNumber === undefined) {
-        runAllDays();
+        await runAllDays();
     } else {
-        runSingleDay(dayNumber);
+        await runSingleDay(dayNumber);
     }
 };
 
-main();
+void main();
