@@ -16,10 +16,11 @@ export const day03: Solver = async (input?: string) => {
             }
             for (let i = 1; i < height; i++) {
                 for (let j = 0; j < width; j++) {
-                    const topRight = grid.getOrElse(row + i, col + j, null);
-                    const bottomRight = grid.getOrElse(row + i + j, col + j - i, null);
-                    const bottomLeft = grid.getOrElse(row + j, col - i, null);
-                    if (topRight && bottomRight && bottomLeft) {
+                    if (
+                        grid.getOrElse(row + i + j, col + j - i, null) &&
+                        grid.getOrElse(row + i, col + j, null) &&
+                        grid.getOrElse(row + j, col - i, null)
+                    ) {
                         rotatedSquares++;
                         if (j === 0) {
                             squares++;
