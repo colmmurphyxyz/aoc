@@ -39,10 +39,10 @@ const calculateDistanceTravelled = (program: number[]): number => {
     return travelled;
 };
 
-export const day02 = () => {
-    const input = readFileSync("input/day02.txt", "utf-8");
+export const day02: Solver = (input?: string) => {
+    const inp = input ?? readFileSync("input/day02.txt", "utf-8");
 
-    const occurences = countOccurrences(input);
+    const occurences = countOccurrences(inp);
     const rearrangedProgram = [];
 
     const countR = getOrDefault(occurences, "r", 0);
@@ -59,7 +59,7 @@ export const day02 = () => {
     rearrangedProgram.push(...Array(countO).fill(1));
 
     return {
-        part1: calculateDistanceTravelled(input.split("").map(getValue)),
+        part1: calculateDistanceTravelled(inp.split("").map(getValue)),
         part2: calculateDistanceTravelled(rearrangedProgram),
     };
 };

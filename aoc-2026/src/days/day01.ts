@@ -1,7 +1,7 @@
 import { getLines } from "../utils/input";
 
-export const day01 = async (): Promise<Solution> => {
-    const lines = getLines("input/day01.txt");
+export const day01 = async (input?: string): Promise<Solution> => {
+    const lines = input?.split("\n") ?? getLines("input/day01.txt");
     const counts = new Map<number, number>();
     for await (const line of lines) {
         const num = Number(line);
