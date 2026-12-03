@@ -22,9 +22,9 @@ export class Grid<T> {
 
     getOrElse<D>(rowIdx: number, colIdx: number, def: D): T | D {
         if (rowIdx < 0 || rowIdx >= this.height || colIdx < 0 || colIdx >= this.width) {
-            return def
+            return def;
         }
-        return this.get(rowIdx, colIdx)
+        return this.get(rowIdx, colIdx);
     }
 
     set(rowIdx: number, colIdx: number, value: T) {

@@ -3,4 +3,4 @@ type Solution = {
     part2: number;
 };
 
-type Solver = () => Solution | Promise<Solution>;
+type Solver = (input?: string) => Solution | Promise<Solution>;
