@@ -7,7 +7,9 @@
     "options": {
         "typeAware": true
     },
-    "rules": {},
+    "rules": {
+        "no-unused-vars": ["error", { "argsIgnorePattern": "_.*" }]
+    },
     "env": {
         "builtin": true
     }
