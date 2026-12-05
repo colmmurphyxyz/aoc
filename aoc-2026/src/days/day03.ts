@@ -1,4 +1,4 @@
-import { createBoolGrid, Grid } from "../utils/grid";
+import { createBoolGrid, type Grid } from "../utils/grid";
 import { readInputLines } from "../utils/input";
 
 export const day03: Solver = async (input?: string) => {
