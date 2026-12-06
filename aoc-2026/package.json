@@ -15,7 +15,8 @@
         "typecheck": "bun check"
     },
     "dependencies": {
-        "lodash": "4.18.1"
+        "lodash": "4.18.1",
+        "yocto-queue": "1.2.2"
     },
     "devDependencies": {
         "@types/bun": "latest",

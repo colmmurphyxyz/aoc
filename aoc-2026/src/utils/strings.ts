@@ -1,2 +1,6 @@
 export const nums = (input: string): number[] =>
-    /(-|\+)?\d+(\.\d+)?/.exec(input)?.map(Number) ?? [];
+    input
+        .matchAll(/(-|\+)?\d+(\.\d+)?/gm)
+        .map((x) => x[0])
+        .map(Number)
+        .toArray();
