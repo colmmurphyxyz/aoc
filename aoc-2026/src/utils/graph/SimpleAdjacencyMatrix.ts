@@ -6,7 +6,7 @@ export type Edge = {
     source: number;
     destination: number;
     weight: number;
-}
+};
 
 export class SimpleAdjacencyMatrix implements Graph<number, Edge> {
     public readonly size: number;
@@ -37,13 +37,13 @@ export class SimpleAdjacencyMatrix implements Graph<number, Edge> {
     hasEdge(e: Edge): boolean {
         return this.adjacency[e.source][e.destination] !== 0;
     }
-    
+
     getOutboundEdges(v: number): Edge[] {
         const edges: Edge[] = [];
         for (let i = 0; i < this.size; i++) {
-            const weight = this.adjacency[v][i]
+            const weight = this.adjacency[v][i];
             if (weight !== 0) {
-                edges.push({source: v, destination: i, weight});
+                edges.push({ source: v, destination: i, weight });
             }
         }
 
@@ -69,7 +69,7 @@ export class SimpleAdjacencyMatrix implements Graph<number, Edge> {
     degree(v: number): number {
         let count = 0;
         for (let i = 0; i < this.size; i++) {
-            if ((this.adjacency[v][i]! !== 0)) {
+            if (this.adjacency[v][i]! !== 0) {
                 count += 1;
             }
         }
