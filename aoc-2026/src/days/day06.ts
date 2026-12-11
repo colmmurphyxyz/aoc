@@ -137,5 +137,3 @@ export const day06: Solver = async (input?: string) => {
         part2,
     };
 };
-
-day06();
