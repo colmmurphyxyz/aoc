@@ -67,14 +67,14 @@ export const day06: Solver = async (input?: string) => {
         const dests = nums(rest);
 
         for (const dest of dests) {
-            graph.addEdge({ source: { data: src }, destination: { data: dest }, weight: 1 });
+            graph.addEdge({ source: src, destination: dest, weight: 1 });
         }
     }
 
     // Part 1: "middle element" is the item equidistant from the four corners of the graph.
     // i.e. the 4 vertices with degree=2 whose adjacent vertices have degree=3
     const corners = Array.from({ length: graph.size }, (_, index) => index).filter(
-        (data) => graph.degree({ data }) === 2,
+        (data) => graph.degree(data) === 2,
     );
 
     const cornerDistances = corners.map((corner) => graph.bfs(corner));
