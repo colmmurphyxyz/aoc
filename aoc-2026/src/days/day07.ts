@@ -133,5 +133,3 @@ export const day07: Solver = async (input?: string) => {
         part2: mangleToFloat(positions.get("X")?.[0] ?? 0, positions.get("X")?.[1] ?? 123),
     };
 };
-
-day07();
