@@ -13,3 +13,11 @@ export const baseNDigitsReversed = (num: number, base: number): number[] => {
 
     return digits;
 };
+
+export const mangleToFloat = (a: number, b: number): number => {
+    let y = b;
+    while (y > 1) {
+        y /= 10;
+    }
+    return a + y;
+};
