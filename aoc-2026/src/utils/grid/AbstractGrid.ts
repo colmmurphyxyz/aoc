@@ -37,7 +37,7 @@ export abstract class AbstractGrid<T> implements Grid<T> {
     }
 
     getSouth(rowIdx: number, colIdx: number) {
-        if (rowIdx >= this.height) {
+        if (rowIdx + 1 >= this.height) {
             return undefined;
         }
         return this.get(rowIdx + 1, colIdx);
