@@ -1,7 +1,5 @@
 import { describe, expect, it } from "bun:test";
 
-import { flatten } from "lodash";
-
 import { day10 } from "../day10";
 
 describe("day 10", () => {

@@ -17,15 +17,15 @@ export class SimpleAdjacencyMatrix implements Graph<number, Edge> {
         this.adjacency = Array.from({ length: this.size }, () => Array(this.size).fill(0));
     }
 
-    addVertex(v: number): void {
+    addVertex(_: number): void {
         throw new Error("Method not implemented.");
     }
 
-    hasVertex(v: number): boolean {
+    hasVertex(_: number): boolean {
         throw new Error("Method not implemented.");
     }
 
-    removeVertex(v: number): void {
+    removeVertex(_: number): void {
         throw new Error("Method not implemented.");
     }
 

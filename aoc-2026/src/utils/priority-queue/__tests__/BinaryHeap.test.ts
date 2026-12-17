@@ -248,7 +248,8 @@ describe("BinaryHeap", () => {
             heap.add(entry({ id: 2, name: "Task B" }, 1));
 
             expect(heap.poll()).toEqual({
-                ...{ id: 2, name: "Task B" },
+                id: 2,
+                name: "Task B",
                 priority: 1,
             });
         });

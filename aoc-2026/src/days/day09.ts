@@ -126,7 +126,7 @@ const findTrace = (grid: Grid<string>, rowIdx: number, colIdx: number): string |
     return undefined;
 };
 
-export const day09: Solver = async (input?: string | undefined) => {
+export const day09: Solver = async (input?: string) => {
     const grid = parseInput(input?.split("\n") ?? (await readInputLines("input/day09.txt")));
     const w = grid.width;
     const h = grid.height;

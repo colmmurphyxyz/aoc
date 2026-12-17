@@ -78,7 +78,7 @@ const minDistanceBfs = <T>(grid: Grid<T>, start: [number, number], target: T): n
     return shortestDistance!;
 };
 
-const findPoints = (grid: Grid<String>, target: string): [number, number][] => {
+const findPoints = (grid: Grid<string>, target: string): [number, number][] => {
     const starts: [number, number][] = [];
     for (let i = 0; i < grid.height; i++) {
         for (let j = 0; j < grid.width; j++) {

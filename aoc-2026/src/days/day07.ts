@@ -28,7 +28,7 @@ type BetweenPosition = {
 };
 
 const parseInputLine = (line: string): Constraint => {
-    const w = words(line, /[\w|\-]+/gm);
+    const w = words(line, /[\w|-]+/gm);
     const obj = w[0];
     if (w[2] === "at") {
         const posX = Number(w[3]);
@@ -86,7 +86,7 @@ const solveLinear = (constraints: Constraint[]): Map<string, [number, number]> =
 
     for (const c of constraints) {
         const row = toRow(c);
-        for (const [name, k] of [...row.coeffs]) {
+        for (const [name, k] of row.coeffs) {
             const p = pivots.get(name);
             if (p !== undefined) {
                 subtract(row, p, k);
