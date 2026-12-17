@@ -130,7 +130,7 @@ const getMinDistanceToShelter = (
 };
 
 const minDistanceBroadcast = (grid: Grid<string>): number => {
-    const pq: PriorityQueue<{ positions: [number, number][]; path: string; currDist: number }> =
+    const pq: PriorityQueue<{ positions: [number, number][]; currDist: number }> =
         new BinaryHeap();
     const seen = new Set<string>();
     const starts = findPoints(grid, "@");
@@ -138,10 +138,10 @@ const minDistanceBroadcast = (grid: Grid<string>): number => {
 
     const shelterDistances = shelters.map((s) => gridBfs(grid, s[0], s[1]));
 
-    pq.add({ positions: starts, currDist: 0, path: "", priority: 0 });
+    pq.add({ positions: starts, currDist: 0, priority: 0 });
     let shortestDistance: number | null = null;
     while (pq.size() > 0 && shortestDistance === null) {
-        const { positions, currDist, path } = pq.poll()!;
+        const { positions, currDist } = pq.poll()!;
         const currState = getStateString(positions);
         if (seen.has(currState)) {
             continue;
@@ -153,8 +153,6 @@ const minDistanceBroadcast = (grid: Grid<string>): number => {
             continue;
         }
         if (positions.every((pos) => isInShelter(grid, pos[0], pos[1]))) {
-            console.log(path);
-            console.log(path.length);
             shortestDistance = currDist;
             break;
         }
@@ -182,7 +180,6 @@ const minDistanceBroadcast = (grid: Grid<string>): number => {
                 pq.add({
                     positions: newPositions,
                     currDist: currDist + 1,
-                    path: path + dir,
                     priority: currDist + 1 + h,
                 });
             }
