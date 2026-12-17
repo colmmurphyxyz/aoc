@@ -8,9 +8,10 @@ import { day07 } from "./days/day07";
 import { day08 } from "./days/day08";
 import { day09 } from "./days/day09";
 import { day10 } from "./days/day10";
+import { day11 } from "./days/day11";
 import { measureTimeMillis } from "./utils/time";
 
-const days: Solver[] = [day01, day02, day03, day04, day05, day06, day07, day08, day09, day10];
+const days: Solver[] = [day01, day02, day03, day04, day05, day06, day07, day08, day09, day10, day11];
 
 const getDay = () => {
     const args = process.argv;
