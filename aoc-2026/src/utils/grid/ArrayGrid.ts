@@ -36,7 +36,7 @@ export class ArrayGrid<T> extends AbstractGrid<T> {
     }
 
     isInGrid(rowIdx: number, colIdx: number): boolean {
-        return rowIdx >= 0 && rowIdx < this.height && colIdx > 0 && colIdx < this.width;
+        return rowIdx >= 0 && rowIdx < this.height && colIdx >= 0 && colIdx < this.width;
     }
 
     override toString() {
